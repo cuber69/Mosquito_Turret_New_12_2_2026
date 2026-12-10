@@ -1,0 +1,16 @@
+numpy
+opencv-python
+# for the app:
+pyserial
+pillow
+pyserial
+# to build the exe:
+pyinstaller
+# Model training (train_pipeline.py):
+ultralytics
+pyyaml
+# torch and torchvision must be CUDA builds (see pytorch.org).
+# TensorRT export also needs `onnx` and `tensorrt`. Export on the PC/GPU that will run
+# the model: a .engine file is tied to its GPU and TensorRT version.
+onnx
+# tensorrt   (uncomment where supported; wheels depend on your Python and CUDA versions)

@@ -1,0 +1,16 @@
+# Paths are relative to this file's folder.
+train: ../datasets/turret_9class/images/train
+val: ../datasets/turret_9class/images/val
+test: ../datasets/turret_9class/images/test
+
+# IDs are locked: labels and the safety interlock depend on them.
+names:
+  0: mosquito    # engage
+  1: midge       # engage
+  2: lovebug     # engage
+  3: wasp        # engage
+  4: bee         # HARD ABORT
+  5: dragonfly   # HARD ABORT
+  6: cicada      # HARD ABORT
+  7: person      # HARD ABORT
+  8: animal      # HARD ABORT

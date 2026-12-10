@@ -1,0 +1,20 @@
+# Built app: large, and rebuilt from host_vision/build_exe.ps1
+*.exe
+
+# Training pictures: large, include people, and some are downloaded photos
+datasets/
+
+# Old code, old models, training run output, and pictures with people in them
+old/
+models/runs/
+models/unlabeled_results/
+models/unlabeled_sample.png
+models/practice_partial_*.pt
+models/turret_yolov8n.pt
+/yolov8n.pt
+
+# Python and build leftovers
+__pycache__/
+*.pyc
+esp32_firmware/.pio/
+*.orig
