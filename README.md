@@ -2,8 +2,31 @@
 
 See PROJECT_SPECS.md for the design.
 
+## Try it (no turret hardware needed)
+Needs Windows, Python 3.10+ and g++ (for example MinGW-w64 from MSYS2). In PowerShell, from
+the project folder:
+
+1. Install the Python packages. This includes Ultralytics, which installs PyTorch; the CPU
+   version is fine for trying it.
+
+       pip install -r host_vision/requirements.txt
+
+2. Build the simulated turret. The app looks for it at exactly this path:
+
+       $out = "$env:TEMP\turret_build"; mkdir $out -Force
+       g++ -std=c++17 -static -Iesp32_firmware/main esp32_firmware/main/turret_core.cpp esp32_firmware/sim/sim_main.cpp -o $out\sim.exe
+
+3. Double-click `Run_ARMOR_with_detection.bat`.
+4. Pick a mode, press **Connect**, then **Search & track**:
+   - **Simulator:** a synthetic room with a moving target; the turret follows it.
+   - **Webcam test:** move something in front of your webcam and the turret follows it.
+     Tick **Detect mosquito + person** to run the trained models on the webcam picture.
+
+To run the tests, see **Run on a PC** below.
+
 ## The app
-Double-click `Mosquito_Turret_ARMOR.exe`, pick a mode, press **Connect**, then **Search & track**.
+Start it with `Run_ARMOR_with_detection.bat` (see **Try it**), or double-click a built
+`Mosquito_Turret_ARMOR.exe` (no **Detect**). Pick a mode, press **Connect**, then **Search & track**.
 
 - **Simulator:** synthetic cameras and motors.
 - **Webcam test:** your webcam (the **Left eye** choice), simulated motors.
